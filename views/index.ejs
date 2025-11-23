@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Autos Clásicos — Wiki</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,700&family=Playfair+Display:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div class="brand">
+        <div class="logo">SG</div>
+        <div>
+          <h1>Enciclopedia de Autos Clásicos</h1>
+          <p class="lead">Un compendio elegante sobre los modelos que marcaron época.</p>
+        </div>
+      </div>
+
+      <!-- 🔍 BUSCADOR FUNCIONAL -->
+<form class="search" action="/" method="GET">
+        <input 
+          name="q"
+          placeholder="Buscar por marca, modelo o año..."
+          value="<%= search || '' %>"
+        />
+        <button type="submit">Buscar</button>
+      </form>
+    </header>
+
+    <aside class="sidebar">
+      <div class="toc">
+        <h3>Índice</h3>
+        <ul>
+        <% data.forEach(item => { %>
+          <li><a href="/auto/<%= item.id %>"><%= item.title %></a></li>
+        <% }) %>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="article-wrap">
+
+      <% if (typeof selected === "undefined") { %>
+
+      <div class="article-header">
+        <p class="article-meta">Colección — Selección curada</p>
+        <h2 class="article-title">Modelos destacados</h2>
+      </div>
+
+      <!-- ⚠️ Si la búsqueda no encontró nada -->
+      <% if (data.length === 0) { %>
+        <p>No se encontraron autos que coincidan con la búsqueda.</p>
+      <% } else { %>
+
+      <!-- Tarjetas -->
+      <div class="cards">
+        <% data.forEach(item => { %>
+          <div class="card" onclick="window.location='/auto/<%= item.id %>'">
+            <h4><%= item.title %></h4>
+            <p><%= item.excerpt %></p>
+          </div>
+        <% }) %>
+      </div>
+
+      <% } %>
+
+      <!-- Mensaje inicial -->
+      <article class="entry">
+        <h2>Selecciona un modelo</h2>
+        <p>Haz clic en cualquiera de las fichas para ver la entrada completa.</p>
+      </article>
+
+      <% } else { %>
+
+      <!-- Página individual del auto -->
+      <div class="article-header">
+        <p class="article-meta"><%= selected.brand %> — <%= selected.year %></p>
+        <h2 class="article-title"><%= selected.title %></h2>
+      </div>
+
+      <article class="entry">
+        <% if (selected.image) { %>
+          <img src="<%= selected.image %>" class="car-image" />
+        <% } %>
+
+        <h2>Descripción</h2>
+        <p><%= selected.content %></p>
+      </article>
+
+      <% } %>
+
+    </main>
+
+    <footer>Cristopher Said Cars • 2025</footer>
+
+  </div>
+</body>
+</html>
